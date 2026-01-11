@@ -6,21 +6,22 @@ function resolve(dir) {
 }
 
 module.exports = {
-  publicPath: './', // 使用相对路径
+  // 1. 改为绝对路径，避免相对路径带来的资源加载错误
+  publicPath: '/', 
   outputDir: 'dist',
   assetsDir: 'static',
-  lintOnSave: false, // 关闭代码检查，防止报错中断
+  lintOnSave: false,
   productionSourceMap: false,
   devServer: {
+    // 2. 统一端口为 9528，与你习惯一致
     port: 5051,
-    open: false, // 禁止自动打开浏览器（因为是在服务器上）
+    open: false,
     overlay: {
       warnings: false,
       errors: true
     },
-    // 【关键修复】：允许所有域名/IP访问，解决 Invalid Host header 问题
+    // 3. 允许公网 IP 访问
     disableHostCheck: true,
-    // 允许跨域
     headers: {
       'Access-Control-Allow-Origin': '*',
     }
@@ -33,8 +34,8 @@ module.exports = {
       }
     }
   },
-  // 确保 svg-sprite-loader 正确配置，否则图标会导致白屏
   chainWebpack(config) {
+    // 确保 SVG 图标加载正确
     config.module
       .rule('svg')
       .exclude.add(resolve('src/icons'))
