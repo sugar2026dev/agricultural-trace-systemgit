@@ -1,4 +1,3 @@
-
 import Vue from 'vue'
 import 'normalize.css/normalize.css'
 import ElementUI from 'element-ui'
@@ -9,9 +8,10 @@ import store from './store'
 import router from './router'
 import '@/permission'
 
-// 模拟Element UI 绿色主题 (通过覆盖样式实现，这里做简单配置)
-Vue.use(ElementUI)
+// 如果 icons 目录有问题，注释掉下面这一行可以防止白屏
+// import '@/icons' 
 
+Vue.use(ElementUI)
 Vue.config.productionTip = false
 
 new Vue({
