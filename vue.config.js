@@ -12,7 +12,7 @@ module.exports = {
   lintOnSave: false, // 关闭代码检查，防止报错中断
   productionSourceMap: false,
   devServer: {
-    port: 9528,
+    port: 5051,
     open: false, // 禁止自动打开浏览器（因为是在服务器上）
     overlay: {
       warnings: false,
