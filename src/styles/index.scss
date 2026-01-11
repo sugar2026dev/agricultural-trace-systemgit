@@ -1,0 +1,39 @@
+
+@import './variables.scss';
+
+body {
+  height: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  margin: 0;
+}
+
+#app {
+  height: 100%;
+}
+
+// 覆盖 Element UI 默认蓝色为农学绿
+$--color-primary: #42b983;
+
+.el-button--primary {
+  background-color: $green !important;
+  border-color: $green !important;
+  &:hover {
+    background-color: lighten($green, 10%) !important;
+    border-color: lighten($green, 10%) !important;
+  }
+}
+
+.el-menu-item.is-active {
+  color: $green !important;
+}
+
+.el-submenu__title:hover, .el-menu-item:hover {
+  background-color: rgba($green, 0.1) !important;
+}
+
+.sidebar-container {
+    background-color: #2b2f3a;
+}
